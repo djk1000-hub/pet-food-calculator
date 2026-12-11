@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강아지·고양이 사료 급여량 계산기 | 하루 칼로리·사료 g 자동 계산</title>
+<meta name="description" content="강아지, 고양이 하루 사료 급여량을 체중·나이·중성화·활동량으로 바로 계산하세요. 수의영양학 표준 공식(RER·MER)으로 하루 필요 칼로리와 사료 g, 1회 급여량, 간식 허용량까지 알려드립니다.">
+<meta name="keywords" content="사료 급여량 계산기, 강아지 사료량, 고양이 사료량, 강아지 하루 칼로리, 고양이 하루 칼로리, 사료 몇 g, RER, MER, 반려동물 칼로리 계산">
+<link rel="canonical" href="https://djk1000-hub.github.io/pet-food-calculator/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="강아지·고양이 사료 급여량 계산기">
+<meta property="og:description" content="체중만 넣으면 하루 칼로리와 사료 g을 바로 계산해 드려요.">
+<meta property="og:url" content="https://djk1000-hub.github.io/pet-food-calculator/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#ff8a3d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+
+<!-- ===== 구글 애널리틱스(GA4) =====
+     아래 두 군데의 G-XXXXXXXXXX 를 본인 측정 ID로 바꾸세요. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "강아지·고양이 사료 급여량 계산기",
+  "url": "https://djk1000-hub.github.io/pet-food-calculator/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"강아지 사료 하루에 몇 g 먹여야 하나요?","acceptedAnswer":{"@type":"Answer","text":"체중에 따라 다릅니다. 중성화한 5kg 성견은 하루 약 375kcal가 필요하고, 1kg에 3,600kcal인 사료라면 하루 약 104g입니다. 위 계산기에 체중과 사료 칼로리를 넣으면 정확히 계산됩니다."}},
+    {"@type":"Question","name":"사료 칼로리(kcal/kg)는 어디서 보나요?","acceptedAnswer":{"@type":"Answer","text":"사료 포장지 뒷면이나 제조사 홈페이지의 '대사에너지(ME)' 또는 '칼로리' 항목에 kcal/kg 또는 kcal/100g으로 적혀 있습니다. kcal/100g이면 10을 곱하면 kcal/kg입니다."}},
+    {"@type":"Question","name":"간식은 얼마나 줘도 되나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 하루 필요 칼로리의 10% 이내가 권장됩니다. 간식을 준 만큼 사료량을 줄여 주세요."}},
+    {"@type":"Question","name":"다이어트 중이면 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"목표에서 '체중 감량'을 고르고, 체중 칸에는 현재 체중이 아닌 목표 체중을 넣는 것이 안전합니다. 한 달에 체중의 1~2% 정도씩 천천히 빼는 것이 좋습니다."}},
+    {"@type":"Question","name":"계산 결과를 그대로 믿어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"계산값은 수의영양학 표준 공식에 따른 출발점입니다. 개체 차이가 있으니 2~4주마다 체중과 체형을 확인해 10% 정도씩 조절하고, 질환이 있으면 수의사와 상담하세요."}}
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#fffaf5; --card:#ffffff; --ink:#2b2420; --muted:#7a6e66;
+    --main:#ff8a3d; --main-dark:#e56f1f; --soft:#fff0e4; --line:#f0e3d8;
+    --ok:#2f9e6b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    line-height:1.6;font-size:16px}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 8px;text-align:center}
+  header h1{font-size:1.5rem;margin:0 0 6px;line-height:1.35}
+  header p{margin:0;color:var(--muted);font-size:.95rem}
+  .notice{font-size:.78rem;color:var(--muted);background:#f6efe9;border-radius:8px;padding:8px 10px;margin:12px 0 0;text-align:center}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(80,40,10,.04)}
+  h2{font-size:1.2rem;margin:0 0 12px}
+  h3{font-size:1.02rem;margin:18px 0 6px}
+  label.field{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+  .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+  input[type=number],select{width:100%;padding:12px;font-size:1rem;border:1px solid #e3d5c9;border-radius:10px;background:#fff;color:var(--ink);appearance:none}
+  input:focus,select:focus{outline:2px solid var(--main);border-color:var(--main)}
+  .seg{display:flex;gap:8px}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label{flex:1;text-align:center;padding:12px 6px;border:1px solid #e3d5c9;border-radius:10px;cursor:pointer;font-weight:600;background:#fff;font-size:.95rem}
+  .seg input:checked + label{background:var(--main);border-color:var(--main);color:#fff}
+  .seg input:focus-visible + label{outline:2px solid var(--main-dark)}
+  .row{display:flex;gap:10px}.row > div{flex:1}
+  button.calc{width:100%;margin-top:20px;padding:15px;font-size:1.08rem;font-weight:700;color:#fff;background:var(--main);border:0;border-radius:12px;cursor:pointer}
+  button.calc:active{background:var(--main-dark)}
+  #result{display:none}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .stat{background:var(--soft);border-radius:12px;padding:14px;text-align:center}
+  .stat .v{font-size:1.6rem;font-weight:800;color:var(--main-dark);line-height:1.2}
+  .stat .l{font-size:.82rem;color:var(--muted)}
+  .stat.wide{grid-column:1 / -1}
+  ul.detail{margin:8px 0 0;padding-left:18px;font-size:.92rem}
+  ul.detail li{margin:3px 0}
+  .warn{font-size:.82rem;color:var(--muted);margin-top:10px}
+  .products .disclose{font-size:.8rem;color:var(--muted);background:#f6efe9;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+  .plist{display:grid;gap:10px}
+  .p{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:#fff}
+  .p:hover{border-color:var(--main)}
+  .p .emo{font-size:1.8rem;width:44px;text-align:center;flex:none}
+  .p .t{font-weight:700;font-size:.95rem}
+  .p .d{font-size:.82rem;color:var(--muted)}
+  .p .go{margin-left:auto;flex:none;font-size:.8rem;font-weight:700;color:#fff;background:var(--main);padding:6px 10px;border-radius:999px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+  th{background:var(--soft)}
+  details{border-bottom:1px solid var(--line);padding:10px 0}
+  details summary{font-weight:700;cursor:pointer;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"Q. ";color:var(--main-dark)}
+  details p{margin:8px 0 0;font-size:.93rem}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px 0 40px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🐶🐱 강아지·고양이<br>사료 급여량 계산기</h1>
+  <p>체중만 넣으면 하루 칼로리와 사료 g을 바로 알려드려요</p>
+  <div class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+</header>
+
+<main>
+<section class="card" aria-labelledby="calc-title">
+  <h2 id="calc-title">급여량 계산하기</h2>
+  <form id="calcForm" novalidate>
+    <span class="field" style="display:block;font-weight:600;margin:4px 0 6px">반려동물</span>
+    <div class="seg" role="radiogroup" aria-label="반려동물 종류">
+      <input type="radio" name="species" id="sp-dog" value="dog" checked><label for="sp-dog">🐶 강아지</label>
+      <input type="radio" name="species" id="sp-cat" value="cat"><label for="sp-cat">🐱 고양이</label>
+    </div>
+
+    <label class="field" for="weight">체중 (kg) <span class="hint">다이어트 중이면 목표 체중</span></label>
+    <input type="number" id="weight" inputmode="decimal" min="0.3" max="100" step="0.1" placeholder="예: 5.2" required>
+
+    <label class="field" for="stage">나이</label>
+    <select id="stage"></select>
+
+    <div id="neuterWrap">
+      <span class="field" style="display:block;font-weight:600;margin:14px 0 6px">중성화</span>
+      <div class="seg" role="radiogroup" aria-label="중성화 여부">
+        <input type="radio" name="neuter" id="nt-y" value="y" checked><label for="nt-y">했어요</label>
+        <input type="radio" name="neuter" id="nt-n" value="n"><label for="nt-n">안 했어요</label>
+      </div>
+    </div>
+
+    <div id="adultOpts">
+      <div class="row">
+        <div>
+          <label class="field" for="activity">활동량</label>
+          <select id="activity">
+            <option value="low">적음 (실내·산책 적음)</option>
+            <option value="normal" selected>보통</option>
+            <option value="high">많음 (매일 활발)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="goal">목표</label>
+          <select id="goal">
+            <option value="keep" selected>체중 유지</option>
+            <option value="lose">체중 감량</option>
+            <option value="gain">체중 증가</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label class="field" for="kcal">사료 칼로리 <span class="hint">kcal/kg</span></label>
+        <input type="number" id="kcal" inputmode="numeric" min="500" max="8000" step="1" value="3600">
+      </div>
+      <div>
+        <label class="field" for="meals">하루 급여 횟수</label>
+        <select id="meals">
+          <option value="1">1회</option>
+          <option value="2" selected>2회</option>
+          <option value="3">3회</option>
+          <option value="4">4회</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint" style="margin:6px 0 0">사료 포장지 뒷면의 ‘대사에너지’ 값을 넣으세요. kcal/100g으로 적혀 있으면 ×10 하면 됩니다. 모르면 3600(건사료 평균)을 그대로 두세요.</p>
+
+    <button type="submit" class="calc">계산하기</button>
+  </form>
+</section>
+
+<section class="card" id="result" aria-live="polite">
+  <h2>계산 결과</h2>
+  <div class="big">
+    <div class="stat"><div class="v" id="rGram">-</div><div class="l">하루 사료량</div></div>
+    <div class="stat"><div class="v" id="rMeal">-</div><div class="l" id="rMealLabel">1회 급여량</div></div>
+    <div class="stat wide"><div class="v" id="rKcal">-</div><div class="l">하루 필요 칼로리</div></div>
+  </div>
+  <ul class="detail">
+    <li>기초 에너지(RER): <b id="rRer">-</b></li>
+    <li>적용 계수: <b id="rFactor">-</b> <span id="rFactorWhy" class="hint"></span></li>
+    <li>간식 허용량(하루 10% 이내): <b id="rTreat">-</b> → 간식을 주면 사료를 그만큼 줄여 주세요</li>
+  </ul>
+  <p class="warn">※ 계산값은 출발점이에요. 2~4주마다 체중을 재서 10%씩 조절하세요. 질환이 있거나 임신·수유 중이면 꼭 수의사와 상담하세요.</p>
+</section>
+
+<!-- ============================================================
+     추천 상품 영역
+     링크는 맨 아래 <script> 안의 PRODUCTS 목록에서 바꾸세요.
+     ============================================================ -->
+<section class="card products" id="products" aria-labelledby="prod-title">
+  <h2 id="prod-title"><span id="prodSpecies">강아지</span> 추천 상품</h2>
+  <p class="disclose">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <h3>🍚 사료</h3><div class="plist" data-section="food"></div>
+  <h3>🦴 간식</h3><div class="plist" data-section="snack"></div>
+  <h3>🧰 급여 관련 용품</h3><div class="plist" data-section="goods"></div>
+</section>
+
+<article class="card" aria-labelledby="how-title">
+  <h2 id="how-title">사료 급여량은 이렇게 계산해요</h2>
+  <p>이 계산기는 수의영양학에서 널리 쓰는 <b>RER(휴식기 에너지 요구량)</b>과 <b>MER(하루 유지 에너지 요구량)</b> 공식을 사용합니다.</p>
+  <h3>1단계: 기초 에너지(RER)</h3>
+  <p><b>RER = 70 × 체중(kg)<sup>0.75</sup></b><br>가만히 쉬기만 해도 필요한 칼로리예요. 5kg이면 약 234kcal입니다.</p>
+  <h3>2단계: 하루 필요 칼로리(MER)</h3>
+  <p><b>MER = RER × 생활 계수</b><br>나이, 중성화, 활동량에 따라 계수를 곱합니다.</p>
+  <table>
+    <thead><tr><th>상태</th><th>강아지</th><th>고양이</th></tr></thead>
+    <tbody>
+      <tr><td>4개월 미만 어린 아이</td><td>3.0</td><td>2.5</td></tr>
+      <tr><td>4~12개월</td><td>2.0</td><td>2.5</td></tr>
+      <tr><td>성견·성묘 (중성화)</td><td>1.6</td><td>1.2</td></tr>
+      <tr><td>성견·성묘 (중성화 안 함)</td><td>1.8</td><td>1.4</td></tr>
+      <tr><td>노령</td><td>1.4</td><td>1.1</td></tr>
+      <tr><td>체중 감량</td><td>1.0</td><td>0.8</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">활동량 ‘적음’은 강아지 ×0.875, 고양이 ×0.85, ‘많음’은 강아지 ×1.25, 고양이 ×1.2를 추가로 곱합니다. 체중 증가는 ×1.2입니다.</p>
+  <h3>3단계: 사료 g으로 바꾸기</h3>
+  <p><b>하루 사료량(g) = MER ÷ 사료 칼로리(kcal/kg) × 1000</b><br>예) 중성화한 5kg 성견: 234 × 1.6 ≈ 375kcal → 3,600kcal/kg 사료면 하루 약 104g, 2회면 1회 약 52g.</p>
+</article>
+
+<section class="card" aria-labelledby="faq-title">
+  <h2 id="faq-title">자주 묻는 질문</h2>
+  <details><summary>강아지 사료 하루에 몇 g 먹여야 하나요?</summary><p>체중과 사료 칼로리에 따라 달라요. 중성화한 5kg 성견은 하루 약 375kcal가 필요하고, 1kg에 3,600kcal인 사료라면 하루 약 104g이에요. 위 계산기에 넣으면 우리 아이 기준으로 바로 나옵니다.</p></details>
+  <details><summary>고양이 사료 하루 급여량은요?</summary><p>중성화한 4kg 성묘는 하루 약 240kcal가 필요해요. 3,800kcal/kg 건사료라면 하루 60g 정도입니다. 습식 캔을 섞어 준다면 캔 칼로리만큼 건사료를 줄여 주세요.</p></details>
+  <details><summary>사료 칼로리(kcal/kg)는 어디서 보나요?</summary><p>포장지 뒷면이나 제조사 홈페이지의 ‘대사에너지(ME)’ 또는 ‘칼로리’ 항목을 보세요. kcal/100g으로 적혀 있으면 10을 곱하면 kcal/kg이에요.</p></details>
+  <details><summary>간식은 얼마나 줘도 되나요?</summary><p>하루 필요 칼로리의 10% 이내가 일반적인 권장량이에요. 간식을 준 만큼 사료를 줄여야 살이 찌지 않아요.</p></details>
+  <details><summary>다이어트 중이면 어떻게 계산하나요?</summary><p>목표에서 ‘체중 감량’을 고르고, 체중 칸에 현재 체중이 아닌 <b>목표 체중</b>을 넣으세요. 한 달에 체중의 1~2%씩 천천히 빼는 게 안전해요.</p></details>
+  <details><summary>사료 포장지 급여표와 결과가 달라요.</summary><p>포장지 급여표는 활동량이 많은 아이 기준인 경우가 많아 조금 넉넉하게 적혀 있어요. 두 값 사이에서 시작해 체중 변화를 보며 맞춰 가면 됩니다.</p></details>
+  <details><summary>계산 결과를 그대로 믿어도 되나요?</summary><p>표준 공식에 따른 출발점이에요. 같은 체중이라도 개체 차이가 커서 2~4주마다 체중·체형을 확인하고 10%씩 조절하세요. 질환이 있으면 수의사와 상담하세요.</p></details>
+</section>
+</main>
+
+<footer>
+  이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+  본 계산기는 일반 정보 제공용이며 수의사의 진료를 대신하지 않습니다.<br>
+  © <span id="yr"></span> 사료 급여량 계산기
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   ★ 쿠팡 파트너스 링크 넣는 곳 ★
+   link: '쿠팡링크를-여기에' 부분을 쿠팡 파트너스에서 만든 링크
+         (https://link.coupang.com/a/xxxx 형태)로 바꾸세요.
+   name: 화면에 보일 상품 이름 / desc: 짧은 설명 / emoji: 아이콘
+   항목을 더 추가하거나 지워도 됩니다.
+   ============================================================ */
+var PRODUCTS = {
+  dog: {
+    food: [
+      { emoji:'🍚', name:'강아지 사료 상품명 1', desc:'예: 소형견 전연령 건사료', link:'쿠팡링크를-여기에' },
+      { emoji:'🍚', name:'강아지 사료 상품명 2', desc:'예: 다이어트·체중관리 사료', link:'쿠팡링크를-여기에' }
+    ],
+    snack: [
+      { emoji:'🦴', name:'강아지 간식 상품명 1', desc:'예: 저칼로리 트릿', link:'쿠팡링크를-여기에' },
+      { emoji:'🦴', name:'강아지 간식 상품명 2', desc:'예: 덴탈껌', link:'쿠팡링크를-여기에' }
+    ],
+    goods: [
+      { emoji:'⚖️', name:'주방 전자저울', desc:'사료를 g 단위로 정확히', link:'쿠팡링크를-여기에' },
+      { emoji:'🥣', name:'계량컵 / 자동급식기', desc:'정량 급여를 쉽게', link:'쿠팡링크를-여기에' }
+    ]
+  },
+  cat: {
+    food: [
+      { emoji:'🍚', name:'고양이 사료 상품명 1', desc:'예: 실내묘 건사료', link:'쿠팡링크를-여기에' },
+      { emoji:'🥫', name:'고양이 습식 캔 상품명', desc:'예: 수분 보충 주식캔', link:'쿠팡링크를-여기에' }
+    ],
+    snack: [
+      { emoji:'🐟', name:'고양이 간식 상품명 1', desc:'예: 짜먹는 츄르형 간식', link:'쿠팡링크를-여기에' },
+      { emoji:'🐟', name:'고양이 간식 상품명 2', desc:'예: 동결건조 트릿', link:'쿠팡링크를-여기에' }
+    ],
+    goods: [
+      { emoji:'⚖️', name:'주방 전자저울', desc:'사료를 g 단위로 정확히', link:'쿠팡링크를-여기에' },
+      { emoji:'💧', name:'고양이 정수기 / 자동급식기', desc:'물·사료 관리', link:'쿠팡링크를-여기에' }
+    ]
+  }
+};
+/* ===================== 아래는 수정하지 않아도 됩니다 ===================== */
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var STAGES = {
+    dog: [
+      ['pup1','4개월 미만'], ['pup2','4~12개월'], ['adult','1~7살 (성견)'], ['senior','7살 이상 (노령견)']
+    ],
+    cat: [
+      ['kit1','4개월 미만'], ['kit2','4~12개월'], ['adult','1~10살 (성묘)'], ['senior','11살 이상 (노령묘)']
+    ]
+  };
+
+  function track(name, params){
+    if (typeof gtag === 'function') { try { gtag('event', name, params || {}); } catch(e){} }
+  }
+  function species(){ return document.querySelector('input[name=species]:checked').value; }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+
+  function fillStages(){
+    var sp = species(), sel = $('stage'), prev = sel.value;
+    sel.innerHTML = '';
+    STAGES[sp].forEach(function(s){
+      var o = document.createElement('option'); o.value = s[0]; o.textContent = s[1]; sel.appendChild(o);
+    });
+    sel.value = (prev === 'adult' || prev === 'senior') ? prev : 'adult';
+    toggleOpts();
+  }
+  function toggleOpts(){
+    var young = /^(pup|kit)/.test($('stage').value);
+    $('adultOpts').classList.toggle('hide', young);
+    $('neuterWrap').classList.toggle('hide', young || $('stage').value === 'senior');
+  }
+
+  function factorFor(sp, stage, neutered, activity, goal){
+    var f, why = [];
+    if (sp === 'dog') {
+      if (stage === 'pup1') return { f:3.0, why:'4개월 미만 강아지' };
+      if (stage === 'pup2') return { f:2.0, why:'4~12개월 강아지' };
+      if (goal === 'lose') return { f:1.0, why:'체중 감량' };
+      if (stage === 'senior') { f = 1.4; why.push('노령견'); }
+      else { f = neutered ? 1.6 : 1.8; why.push(neutered ? '중성화 성견' : '중성화 안 한 성견'); }
+      if (activity === 'low') { f *= 0.875; why.push('활동 적음'); }
+      if (activity === 'high') { f *= 1.25; why.push('활동 많음'); }
+    } else {
+      if (stage === 'kit1' || stage === 'kit2') return { f:2.5, why:'1살 미만 고양이' };
+      if (goal === 'lose') return { f:0.8, why:'체중 감량' };
+      if (stage === 'senior') { f = 1.1; why.push('노령묘'); }
+      else { f = neutered ? 1.2 : 1.4; why.push(neutered ? '중성화 성묘' : '중성화 안 한 성묘'); }
+      if (activity === 'low') { f *= 0.85; why.push('활동 적음'); }
+      if (activity === 'high') { f *= 1.2; why.push('활동 많음'); }
+    }
+    if (goal === 'gain') { f *= 1.2; why.push('체중 증가'); }
+    return { f: Math.round(f * 100) / 100, why: why.join(' · ') };
+  }
+
+  function renderProducts(){
+    var sp = species();
+    $('prodSpecies').textContent = sp === 'dog' ? '강아지' : '고양이';
+    document.querySelectorAll('.plist').forEach(function(box){
+      var section = box.getAttribute('data-section');
+      box.innerHTML = '';
+      (PRODUCTS[sp][section] || []).forEach(function(p){
+        var a = document.createElement('a');
+        a.className = 'p';
+        a.href = p.link;
+        a.target = '_blank';
+        a.rel = 'sponsored nofollow noopener';
+        a.innerHTML = '<span class="emo"></span><span><div class="t"></div><div class="d"></div></span><span class="go">보러가기</span>';
+        a.querySelector('.emo').textContent = p.emoji || '🛒';
+        a.querySelector('.t').textContent = p.name;
+        a.querySelector('.d').textContent = p.desc || '';
+        a.addEventListener('click', function(){
+          track('affiliate_click', { item_name: p.name, section: section, species: sp, link_url: p.link });
+        });
+        box.appendChild(a);
+      });
+    });
+  }
+
+  function calculate(e){
+    if (e) e.preventDefault();
+    var w = parseFloat($('weight').value);
+    var kcalKg = parseFloat($('kcal').value);
+    if (!(w > 0.2 && w < 120)) { $('weight').focus(); $('weight').setCustomValidity('체중을 kg으로 입력해 주세요'); $('weight').reportValidity(); return; }
+    $('weight').setCustomValidity('');
+    if (!(kcalKg >= 500 && kcalKg <= 8000)) kcalKg = 3600, $('kcal').value = 3600;
+
+    var sp = species(), stage = $('stage').value;
+    var neutered = document.querySelector('input[name=neuter]:checked').value === 'y';
+    var r = factorFor(sp, stage, neutered, $('activity').value, $('goal').value);
+    var rer = 70 * Math.pow(w, 0.75);
+    var mer = rer * r.f;
+    var grams = mer / kcalKg * 1000;
+    var meals = parseInt($('meals').value, 10);
+
+    $('rGram').textContent = fmt(grams) + 'g';
+    $('rMeal').textContent = fmt(grams / meals) + 'g';
+    $('rMealLabel').textContent = '1회 급여량 (하루 ' + meals + '회)';
+    $('rKcal').textContent = fmt(mer) + ' kcal';
+    $('rRer').textContent = fmt(rer) + ' kcal';
+    $('rFactor').textContent = '× ' + r.f;
+    $('rFactorWhy').textContent = '(' + r.why + ')';
+    $('rTreat').textContent = fmt(mer * 0.1) + ' kcal 이하';
+    $('result').style.display = 'block';
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    track('calculate', { species: sp, stage: stage, weight_kg: w });
+  }
+
+  document.querySelectorAll('input[name=species]').forEach(function(r){
+    r.addEventListener('change', function(){ fillStages(); renderProducts(); });
+  });
+  $('stage').addEventListener('change', toggleOpts);
+  $('calcForm').addEventListener('submit', calculate);
+  $('yr').textContent = new Date().getFullYear();
+  fillStages();
+  renderProducts();
+})();
+</script>
+</body>
+</html>
